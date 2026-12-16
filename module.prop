@@ -1,0 +1,6 @@
+id=nothing_hotspot_thermal_fix
+name=Nothing Hotspot Thermal Fix
+version=v1.0.0
+versionCode=1
+author=Local
+description=Removes wifi_ap_temperature from Nothing OS atmc.json/atmc_ind.json so Wi-Fi hotspot stays on while keeping CPU/battery thermal limits intact.
