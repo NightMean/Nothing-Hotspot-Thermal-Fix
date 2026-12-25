@@ -1,0 +1,2 @@
+# KernelSU requires LF in module.prop and shell scripts, whatever the Git client settings.
+* text=auto eol=lf
