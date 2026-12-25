@@ -50,3 +50,7 @@ To restore stock behavior, disable or remove the module in **KernelSU Manager**,
 - [GitHub Sponsors](https://github.com/sponsors/NightMean)
 - [Buy Me a Coffee](https://buymeacoffee.com/nightmean)
 - [Ko-fi](https://ko-fi.com/nightmean)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). The bundled `atmc.json` and `atmc_ind.json` are modified Nothing OS firmware files, and the MIT License does not cover the original Nothing content.
