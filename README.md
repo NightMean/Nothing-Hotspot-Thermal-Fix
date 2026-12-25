@@ -15,7 +15,9 @@ Nothing OS's advance thermal mitigation (`/vendor/etc/advance_thermal_mitigation
 This module overlays those two files with `"wifi_ap_temperature"` removed while leaving all other thermal rules (`cpu`, `brightness`, `nr_nsa_disable`, `bg_killer`, and battery thresholds) untouched.
 
 > [!WARNING]
-> This repository bundles static `atmc.json` and `atmc_ind.json` files extracted from a **Nothing Phone (2a)** (`PacmanEEA` / `A142`, Android 16). Do not install this package on a different device model or firmware.
+> The bundled `atmc.json` and `atmc_ind.json` come from **Nothing Phone (2a)** firmware `2602251817` (`PacmanEEA` / `A142`, Android 16). The installer stops if the phone is a different model or its stock files are different.
+>
+> This check runs only during installation. Remove the module before a Nothing OS update, then install it again. Otherwise it hides the thermal files from the new firmware.
 
 ## Requirements
 
