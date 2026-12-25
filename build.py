@@ -14,9 +14,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CONFIG_DIR = "system/vendor/etc/advance_thermal_mitigation"
-CONFIGS = [f"{CONFIG_DIR}/atmc.json", f"{CONFIG_DIR}/atmc_ind.json"]
-MODULE_FILES = ["module.prop", "customize.sh", *CONFIGS]
+CONFIGS = ["config/atmc.json", "config/atmc_ind.json"]
+MODULE_FILES = ["module.prop", "customize.sh", "post-fs-data.sh", "stock-config.sh", *CONFIGS]
 REMOVED_KEY = "wifi_ap_temperature"
 ZIP_TIMESTAMP = (2020, 1, 1, 0, 0, 0)  # Fixed, so equal input gives an equal zip.
 

@@ -12,18 +12,17 @@
 
 Nothing OS's advance thermal mitigation (`/vendor/etc/advance_thermal_mitigation/atmc.json` and `atmc_ind.json`) triggers `"wifi_ap_temperature": 1` at thermal level 11/13, forcing the Wi-Fi Hotspot off when the skin temperature rises.
 
-This module overlays those two files with `"wifi_ap_temperature"` removed while leaving all other thermal rules (`cpu`, `brightness`, `nr_nsa_disable`, `bg_killer`, and battery thresholds) untouched.
+At boot, this module mounts copies of those two files with `"wifi_ap_temperature"` removed over the stock files, while leaving all other thermal rules (`cpu`, `brightness`, `nr_nsa_disable`, `bg_killer`, and battery thresholds) untouched.
 
 > [!WARNING]
 > The bundled `atmc.json` and `atmc_ind.json` come from **Nothing Phone (2a)** firmware `2602251817` (`PacmanEEA` / `A142`, Android 16). The installer stops if the phone is a different model or its stock files are different.
 >
-> This check runs only during installation. Remove the module before a Nothing OS update, then install it again. Otherwise it hides the thermal files from the new firmware.
+> The module checks the stock files again at each boot. If a Nothing OS update changes them, the module stays inactive and the new stock files are used.
 
 ## Requirements
 
 - Nothing Phone (2a) (`A142` / `PacmanEEA`) on Android 16 / Nothing OS
-- [KernelSU](https://kernelsu.org/) or KernelSU-Next
-- A [metamodule](https://kernelsu.org/guide/metamodule.html) that mounts module files, such as `meta-overlayfs`. KernelSU does not mount them itself. Without a metamodule, this module installs but has no effect.
+- [KernelSU](https://kernelsu.org/) or KernelSU-Next. A metamodule is not necessary.
 
 ## Package & Install
 
@@ -37,11 +36,14 @@ This module overlays those two files with `"wifi_ap_temperature"` removed while 
    adb push nothing-hotspot-thermal-fix-v1.0.0.zip /data/local/tmp/
    adb shell su -c "/data/adb/ksu/bin/ksud module install /data/local/tmp/nothing-hotspot-thermal-fix-v1.0.0.zip"
    ```
-3. Reboot to mount the `/vendor` overlay.
-4. Check that the module is active. Both files must show `0`:
+3. Reboot the phone.
+4. Check that the module is active. The status must start with `active`:
    ```sh
-   adb shell "grep -c wifi_ap_temperature /vendor/etc/advance_thermal_mitigation/atmc*.json"
+   adb shell su -c "cat /data/adb/modules/nothing_hotspot_thermal_fix/status.txt"
    ```
+   If it starts with `inactive`, the text gives the cause and the stock files are in use.
+
+Nothing OS can also download a newer thermal policy, which replaces these files while it is in use. This module does not change downloaded policies.
 
 To restore stock behavior, disable or remove the module in **KernelSU Manager**, then reboot.
 
