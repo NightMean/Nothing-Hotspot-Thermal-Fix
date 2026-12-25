@@ -23,6 +23,7 @@ This module overlays those two files with `"wifi_ap_temperature"` removed while 
 
 - Nothing Phone (2a) (`A142` / `PacmanEEA`) on Android 16 / Nothing OS
 - [KernelSU](https://kernelsu.org/) or KernelSU-Next
+- A [metamodule](https://kernelsu.org/guide/metamodule.html) that mounts module files, such as `meta-overlayfs`. KernelSU does not mount them itself. Without a metamodule, this module installs but has no effect.
 
 ## Package & Install
 
@@ -36,7 +37,13 @@ This module overlays those two files with `"wifi_ap_temperature"` removed while 
    adb push nothing-hotspot-thermal-fix-v1.0.0.zip /data/local/tmp/
    adb shell su -c "/data/adb/ksu/bin/ksud module install /data/local/tmp/nothing-hotspot-thermal-fix-v1.0.0.zip"
    ```
-3. Reboot to mount the `/vendor` overlay. Disable or remove the module in **KernelSU Manager** anytime to restore stock behavior.
+3. Reboot to mount the `/vendor` overlay.
+4. Check that the module is active. Both files must show `0`:
+   ```sh
+   adb shell "grep -c wifi_ap_temperature /vendor/etc/advance_thermal_mitigation/atmc*.json"
+   ```
+
+To restore stock behavior, disable or remove the module in **KernelSU Manager**, then reboot.
 
 ## Donations
 
