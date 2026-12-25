@@ -26,10 +26,11 @@ This module overlays those two files with `"wifi_ap_temperature"` removed while 
 
 ## Package & Install
 
-1. Package the module zip (`module.prop` and `system/`):
-   ```powershell
-   Compress-Archive -Path module.prop, system -DestinationPath nothing-hotspot-thermal-fix-v1.0.0.zip -Force
+1. Build the module zip with Python 3.9 or later:
+   ```sh
+   python build.py
    ```
+   Do not use `Compress-Archive` from Windows PowerShell 5.1. It writes backslashes in zip paths, and the module then installs without its files.
 2. Install via **KernelSU Manager** (Modules → Install from storage) or ADB:
    ```bash
    adb push nothing-hotspot-thermal-fix-v1.0.0.zip /data/local/tmp/
