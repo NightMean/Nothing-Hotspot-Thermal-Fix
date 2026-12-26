@@ -1,4 +1,4 @@
-# Shared by customize.sh and post-fs-data.sh.
+# Shared by customize.sh, post-fs-data.sh and boot-completed.sh.
 
 CONFIG_DIR=/vendor/etc/advance_thermal_mitigation
 CONFIG_FILES="atmc.json atmc_ind.json"
@@ -13,4 +13,10 @@ stock_md5() {
 
 is_stock() {
   [ "$(md5sum < "$CONFIG_DIR/$1" | cut -d' ' -f1)" = "$(stock_md5 "$1")" ]
+}
+
+# Boot scripts only: they set $MODDIR.
+report() {
+  echo "$1" > "$MODDIR/status.txt"
+  log -t NothingHotspotFix "$1"
 }

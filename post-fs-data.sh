@@ -9,12 +9,7 @@ KSUD=/data/adb/ksud
 STOCK_LABEL=u:object_r:vendor_configs_file:s0
 MOUNTED=""
 
-. "$MODDIR/stock-config.sh"
-
-report() {
-  echo "$1" > "$MODDIR/status.txt"
-  log -t NothingHotspotFix "$1"
-}
+. "$MODDIR/common.sh"
 
 stop_inactive() {
   for name in $MOUNTED; do
@@ -45,12 +40,13 @@ for name in $CONFIG_FILES; do
   MOUNTED="$MOUNTED $name"
 done
 
-# Hide the mounts from apps that KernelSU unmounts modules for. The thermal app
-# runs as the system user, so it keeps them. Older ksud versions lack this.
-hidden=yes
+# Let KernelSU hide the mounts from apps that it unmounts modules for. Older ksud
+# versions lack this. The mounts work without it, so a failure is only logged.
 for name in $CONFIG_FILES; do
-  "$KSUD" kernel umount add "$CONFIG_DIR/$name" --flags 2 > /dev/null 2>&1 || hidden=no
+  "$KSUD" kernel umount add "$CONFIG_DIR/$name" --flags 2 > /dev/null 2>&1 ||
+    log -t NothingHotspotFix "cannot add $CONFIG_DIR/$name to the KernelSU umount list"
 done
-"$KSUD" kernel notify-module-mounted > /dev/null 2>&1 || hidden=no
+"$KSUD" kernel notify-module-mounted > /dev/null 2>&1
 
-report "active: both files mounted, hidden from apps: $hidden"
+# boot-completed.sh replaces this when it has checked the thermal app.
+report "pending: files mounted, thermal app not checked yet"

@@ -36,12 +36,20 @@ At boot, this module mounts copies of those two files with `"wifi_ap_temperature
    adb push nothing-hotspot-thermal-fix-v1.0.0.zip /data/local/tmp/
    adb shell su -c "/data/adb/ksu/bin/ksud module install /data/local/tmp/nothing-hotspot-thermal-fix-v1.0.0.zip"
    ```
-3. Reboot the phone.
-4. Check that the module is active. The status must start with `active`:
+3. In **KernelSU Manager**, show system apps, open `com.nothing.proxy` and turn off **Umount modules**. Do not grant it superuser access. This is Nothing's thermal app. With the setting on, which is the default, ReZygisk removes the module files from the app, and the module has no effect.
+4. Reboot the phone.
+5. Unlock the phone, wait one minute, then read the status:
    ```sh
    adb shell su -c "cat /data/adb/modules/nothing_hotspot_thermal_fix/status.txt"
    ```
-   If it starts with `inactive`, the text gives the cause and the stock files are in use.
+
+   | Status | Meaning |
+   |---|---|
+   | `active` | The thermal app sees the module files. |
+   | `blocked` | The files are mounted, but the thermal app still sees the stock files. Do step 3 again. |
+   | `inactive` | The files are not mounted. The text gives the cause. |
+   | `unknown` | The thermal app did not start, so the module could not check it. |
+   | `pending` | The check is not complete. Read the status again later. |
 
 Nothing OS can also download a newer thermal policy, which replaces these files while it is in use. This module does not change downloaded policies.
 

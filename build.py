@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CONFIGS = ["config/atmc.json", "config/atmc_ind.json"]
-MODULE_FILES = ["module.prop", "customize.sh", "post-fs-data.sh", "stock-config.sh", *CONFIGS]
+MODULE_FILES = ["module.prop", "customize.sh", "post-fs-data.sh", "boot-completed.sh", "common.sh", *CONFIGS]
 REMOVED_KEY = "wifi_ap_temperature"
 ZIP_TIMESTAMP = (2020, 1, 1, 0, 0, 0)  # Fixed, so equal input gives an equal zip.
 

@@ -2,8 +2,8 @@
 # The bundled files replace whole stock files, so install them only where the
 # stock files are the exact versions they were made from.
 
-[ -f "$MODPATH/stock-config.sh" ] || abort "! Broken module zip: stock-config.sh is missing."
-. "$MODPATH/stock-config.sh"
+[ -f "$MODPATH/common.sh" ] || abort "! Broken module zip: common.sh is missing."
+. "$MODPATH/common.sh"
 
 check_stock_config() {
   local live="$CONFIG_DIR/$1"
