@@ -36,7 +36,7 @@ At boot, this module mounts copies of those two files with `"wifi_ap_temperature
    adb push nothing-hotspot-thermal-fix-v1.0.0.zip /data/local/tmp/
    adb shell su -c "/data/adb/ksu/bin/ksud module install /data/local/tmp/nothing-hotspot-thermal-fix-v1.0.0.zip"
    ```
-3. In **KernelSU Manager**, show system apps, open `com.nothing.proxy` and turn off **Umount modules**. Do not grant it superuser access. This is Nothing's thermal app. With the setting on, which is the default, ReZygisk removes the module files from the app, and the module has no effect.
+3. In **KernelSU Manager**, show system apps, open `com.nothing.proxy`, select the **Custom** profile and turn off **Umount modules**. Do not grant it superuser access. This is Nothing's thermal app. With the setting on, which is the default, ReZygisk removes the module files from the app, and the module has no effect.
 4. Reboot the phone.
 5. Unlock the phone, wait one minute, then read the status:
    ```sh
