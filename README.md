@@ -55,11 +55,13 @@ Nothing OS can also download a newer thermal policy, which replaces these files 
 
 To restore stock behavior, disable or remove the module in **KernelSU Manager**, then reboot.
 
-## Donations
+## Support this project
 
-- [GitHub Sponsors](https://github.com/sponsors/NightMean)
-- [Buy Me a Coffee](https://buymeacoffee.com/nightmean)
-- [Ko-fi](https://ko-fi.com/nightmean)
+<p align="center"><sub><sub>
+  <a href="https://github.com/sponsors/NightMean"><img src="https://raw.githubusercontent.com/NightMean/NightMean/main/assets/sponsors/sponsor-github.png" width="184" height="37" alt="Sponsor NightMean on GitHub"></a>
+  <a href="https://www.buymeacoffee.com/nightmean"><img src="https://raw.githubusercontent.com/NightMean/NightMean/main/assets/sponsors/sponsor-buy-me-a-coffee.png" width="132" height="37" alt="Buy me a coffee"></a>
+  <a href="https://ko-fi.com/nightmean"><img src="https://raw.githubusercontent.com/NightMean/NightMean/main/assets/sponsors/sponsor-ko-fi.png" width="184" height="37" alt="Support me on Ko-fi"></a>
+</sub></sub></p>
 
 ## License
 
